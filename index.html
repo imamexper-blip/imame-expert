@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IMAME EXPERT – Contrat de Médiation</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #B8860B;
+    --gold-light: #D4A017;
+    --gold-pale: #FDF6E3;
+    --dark: #1A1A1A;
+    --mid: #4A4A4A;
+    --light: #F8F5F0;
+    --white: #FFFFFF;
+    --border: #E5DDD0;
+    --success: #2D6A4F;
+    --error: #C0392B;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0a0e2a 0%, #0d1a5e 60%, #0a0e2a 100%);
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid #C9A84C;
+  }
+  .logo-header { display:flex; align-items:center; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    background: linear-gradient(135deg, #0a0e2a 0%, #0d1a5e 60%, #0a0e2a 100%);
+    padding: 0 28px 14px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .step-pill {
+    flex: 1;
+    height: 4px;
+    background: #333;
+    border-radius: 2px;
+    transition: background 0.4s;
+  }
+  .step-pill.active { background: var(--gold); }
+  .step-pill.done { background: var(--gold-light); }
+  .step-label {
+    font-size: 0.7rem;
+    color: #888;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: center;
+    margin-top: 6px;
+  }
+
+  /* ── MAIN ── */
+  main { max-width: 720px; margin: 0 auto; padding: 32px 20px 80px; }
+
+  /* ── STEP PANELS ── */
+  .step { display: none; animation: fadeUp 0.4s ease; }
+  .step.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-header { margin-bottom: 28px; }
+  .step-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--dark);
+    line-height: 1.2;
+  }
+  .step-header p { color: var(--mid); margin-top: 6px; font-size: 0.95rem; }
+
+  /* ── TYPE SELECTOR ── */
+  .type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 28px; }
+  .type-card {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 16px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.25s;
+    background: var(--white);
+  }
+  .type-card:hover { border-color: var(--gold); background: var(--gold-pale); }
+  .type-card.selected { border-color: var(--gold); background: var(--gold-pale); box-shadow: 0 0 0 3px rgba(184,134,11,0.15); }
+  .type-card .icon { font-size: 2.2rem; margin-bottom: 8px; }
+  .type-card h3 { font-size: 0.95rem; font-weight: 600; color: var(--dark); }
+  .type-card p { font-size: 0.78rem; color: var(--mid); margin-top: 4px; }
+
+  /* ── FIELDS ── */
+  .field-group { margin-bottom: 20px; }
+  label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--mid);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 7px;
+  }
+  label .req { color: var(--gold); margin-left: 2px; }
+  input, select, textarea {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--dark);
+    background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(184,134,11,0.12);
+  }
+  input.error, select.error { border-color: var(--error); }
+  .field-error { color: var(--error); font-size: 0.78rem; margin-top: 5px; display: none; }
+  .field-error.visible { display: block; }
+
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+
+  /* ── BIEN SECTION ── */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--gold);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin: 28px 0 18px;
+  }
+
+  /* ── CONDITIONS ── */
+  .conditions-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    max-height: 220px;
+    overflow-y: auto;
+    font-size: 0.83rem;
+    color: var(--mid);
+    line-height: 1.65;
+    margin-bottom: 18px;
+  }
+  .conditions-box h4 { font-size: 0.9rem; color: var(--dark); margin-bottom: 6px; font-family: 'Playfair Display', serif; }
+  .conditions-box p { margin-bottom: 8px; }
+
+  .checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--gold-pale);
+    border: 1.5px solid var(--gold);
+    border-radius: 8px;
+    padding: 14px 16px;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    z-index: 1;
+  }
+  .checkbox-row input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    cursor: pointer;
+    accent-color: var(--gold);
+    position: relative;
+    z-index: 2;
+    pointer-events: all;
+  }
+  .checkbox-row label {
+    cursor: pointer;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.88rem;
+    color: var(--dark);
+    font-weight: 400;
+    margin: 0;
+    pointer-events: all;
+  }
+
+  /* ── SUMMARY ── */
+  .summary-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .summary-card-header {
+    background: var(--dark);
+    color: var(--gold-light);
+    padding: 12px 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+  }
+  .summary-body { padding: 16px 20px; }
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.88rem;
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-row .lbl { color: var(--mid); font-weight: 500; flex-shrink: 0; margin-right: 12px; }
+  .summary-row .val { color: var(--dark); font-weight: 400; text-align: right; }
+
+  /* ── BUTTONS ── */
+  .btn-row { display: flex; gap: 12px; margin-top: 28px; }
+  .btn {
+    flex: 1;
+    padding: 15px 20px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .btn-back {
+    background: var(--white);
+    color: var(--mid);
+    border: 1.5px solid var(--border);
+    flex: 0 0 auto;
+    padding: 15px 24px;
+  }
+  .btn-back:hover { border-color: var(--mid); color: var(--dark); }
+  .btn-next {
+    background: var(--gold);
+    color: var(--white);
+  }
+  .btn-next:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(184,134,11,0.3); }
+  .btn-generate {
+    background: var(--dark);
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+  }
+  .btn-generate:hover { background: #2d2d2d; transform: translateY(-1px); box-shadow: 0 4px 20px rgba(0,0,0,0.25); }
+
+  /* ── SUCCESS / CONTRACT ── */
+  #step-contract { display: none; }
+  #step-contract.active { display: block; }
+
+  .contract-actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .btn-print {
+    background: var(--dark);
+    color: var(--gold-light);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-print:hover { background: #333; }
+  .btn-new {
+    background: var(--white);
+    color: var(--dark);
+    border: 1.5px solid var(--border);
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .btn-new:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── CONTRACT DOCUMENT ── */
+  #contract-doc {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 48px 44px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: var(--dark);
+  }
+  .contract-logo-header {
+    text-align: center;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--gold);
+  }
+  .contract-logo-header .co-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    letter-spacing: 3px;
+  }
+  .contract-logo-header .co-info {
+    font-size: 0.78rem;
+    color: var(--mid);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .contract-title {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+    color: var(--dark);
+  }
+  .contract-subtitle {
+    font-size: 0.82rem;
+    color: var(--mid);
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .parties-block {
+    background: var(--light);
+    border-left: 3px solid var(--gold);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    font-size: 0.87rem;
+  }
+  .parties-block strong { display: block; color: var(--gold); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .article { margin-bottom: 20px; }
+  .article h4 {
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 7px;
+    color: var(--dark);
+  }
+  .article p { margin-bottom: 5px; }
+  .article ul { padding-left: 18px; }
+  .article ul li { margin-bottom: 3px; }
+
+  .visits-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.82rem;
+  }
+  .visits-table th {
+    background: var(--dark);
+    color: var(--gold-light);
+    padding: 9px 12px;
+    text-align: left;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+  }
+  .visits-table td {
+    border: 1px solid var(--border);
+    padding: 9px 12px;
+    vertical-align: top;
+  }
+  .visits-table tr:nth-child(even) td { background: var(--light); }
+
+  .signatures-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .sig-box { text-align: center; }
+  .sig-box .sig-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--mid);
+    margin-bottom: 8px;
+  }
+  .sig-box .sig-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+  .sig-box .sig-note { font-size: 0.75rem; color: var(--mid); font-style: italic; margin-bottom: 60px; }
+  .sig-box .sig-line {
+    border-bottom: 1.5px solid var(--dark);
+    width: 80%;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 600px) {
+    main { padding: 20px 14px 80px; }
+    .type-grid { grid-template-columns: 1fr 1fr; }
+    .row-2, .row-3 { grid-template-columns: 1fr; }
+    #contract-doc { padding: 28px 18px; }
+    .signatures-block { grid-template-columns: 1fr; }
+    .btn-row { flex-direction: column; }
+    .btn-back { flex: 1; }
+  }
+
+  @media print {
+    header, .progress-wrap, .contract-actions, .step-header, .btn-row { display: none !important; }
+    body { background: white; }
+    main { padding: 0; max-width: 100%; }
+    #contract-doc { border: none; box-shadow: none; padding: 0; }
+    #step-contract { display: block !important; }
+    .step { display: none !important; }
+    #step-contract.active { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-header">
+    <svg width="190" height="50" viewBox="0 0 190 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(0,1)">
+        <rect x="8" y="10" width="10" height="26" fill="none" stroke="#C9A84C" stroke-width="1.4"/>
+        <rect x="10" y="14" width="3" height="3" fill="none" stroke="#C9A84C" stroke-width="0.8"/>
+        <rect x="14" y="14" width="3" height="3" fill="none" stroke="#C9A84C" stroke-width="0.8"/>
+        <rect x="10" y="20" width="3" height="3" fill="none" stroke="#C9A84C" stroke-width="0.8"/>
+        <rect x="14" y="20" width="3" height="3" fill="none" stroke="#C9A84C" stroke-width="0.8"/>
+        <rect x="23" y="5" width="13" height="31" fill="none" stroke="#C9A84C" stroke-width="1.4"/>
+        <rect x="25" y="9" width="3.5" height="3.5" fill="none" stroke="#C9A84C" stroke-width="0.8"/>
+        <rect x="30" y="9" width="3.5" height="3.5" fill="none" stroke="#C9A84C" stroke-width="0.8"/>
+        <rect x="25" y="16" width="3.5" height="3.5" fill="none" stroke="#C9A84C" stroke-width="0.8"/>
+        <rect x="30" y="16" width="3.5" height="3.5" fill="none" stroke="#C9A84C" stroke-width="0.8"/>
+        <rect x="25" y="23" width="3.5" height="3.5" fill="none" stroke="#C9A84C" stroke-width="0.8"/>
+        <rect x="30" y="23" width="3.5" height="3.5" fill="none" stroke="#C9A84C" stroke-width="0.8"/>
+        <path d="M27 36 L27 31 Q29.5 28 32 31 L32 36" fill="none" stroke="#C9A84C" stroke-width="1.2"/>
+        <line x1="6" y1="36" x2="38" y2="36" stroke="#C9A84C" stroke-width="1.3"/>
+        <line x1="29.5" y1="5" x2="29.5" y2="1" stroke="#C9A84C" stroke-width="1.2"/>
+        <line x1="29.5" y1="1" x2="38" y2="1" stroke="#C9A84C" stroke-width="1.2"/>
+        <line x1="38" y1="1" x2="38" y2="7" stroke="#C9A84C" stroke-width="1.2"/>
+      </g>
+      <text x="46" y="27" font-family="Georgia,serif" font-size="15.5" font-weight="700" fill="#C9A84C" letter-spacing="2.5">IMAME EXPERT</text>
+      <text x="46" y="38" font-family="Arial,sans-serif" font-size="5.8" fill="#8B9EC4" letter-spacing="3.2">IMMOBILIER &amp; AMENAGEMENT</text>
+    </svg>
+  </div>
+  <div style="color:#C9A84C;font-size:0.68rem;letter-spacing:2px;text-transform:uppercase;opacity:0.65">Contrat de Médiation</div>
+</header>
+
+<div class="progress-wrap" id="progress-bar">
+  <div style="width:100%">
+    <div style="display:flex;gap:6px">
+      <div class="step-pill active" id="pill-1"></div>
+      <div class="step-pill" id="pill-2"></div>
+      <div class="step-pill" id="pill-3"></div>
+      <div class="step-pill" id="pill-4"></div>
+    </div>
+    <div id="step-label" class="step-label">Type de mission</div>
+  </div>
+</div>
+
+<main>
+
+  <!-- ══ STEP 1 : Type ══ -->
+  <div class="step active" id="step-1">
+    <div class="step-header">
+      <h2>Type de mission</h2>
+      <p>Quel est l'objet de votre visite aujourd'hui ?</p>
+    </div>
+
+    <div class="type-grid">
+      <div class="type-card" onclick="selectType('achat')" id="card-achat">
+        <div class="icon">🏠</div>
+        <h3>Achat</h3>
+        <p>Acquisition d'un bien immobilier</p>
+      </div>
+      <div class="type-card" onclick="selectType('location')" id="card-location">
+        <div class="icon">🔑</div>
+        <h3>Location</h3>
+        <p>Recherche d'un bien à louer</p>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>Type de bien souhaité <span class="req">*</span></label>
+      <select id="type-bien">
+        <option value="">— Sélectionner —</option>
+        <option>Appartement</option>
+        <option>Villa</option>
+        <option>Maison</option>
+        <option>Terrain</option>
+        <option>Local commercial</option>
+        <option>Bureau</option>
+        <option>Immeuble</option>
+      </select>
+      <div class="field-error" id="err-type-bien">Veuillez sélectionner un type de bien.</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-next" onclick="goStep(2)">Continuer →</button>
+    </div>
+  </div>
+
+  <!-- ══ STEP 2 : Client ══ -->
+  <div class="step" id="step-2">
+    <div class="step-header">
+      <h2>Vos informations</h2>
+      <p>Veuillez renseigner vos coordonnées personnelles.</p>
+    </div>
+
+    <div class="row-2">
+      <div class="field-group">
+        <label>Nom <span class="req">*</span></label>
+        <input type="text" id="nom" placeholder="Ex : ALAMI">
+        <div class="field-error" id="err-nom">Champ requis.</div>
+      </div>
+      <div class="field-group">
+        <label>Prénom <span class="req">*</span></label>
+        <input type="text" id="prenom" placeholder="Ex : Mohammed">
+        <div class="field-error" id="err-prenom">Champ requis.</div>
+      </div>
+    </div>
+
+    <div class="row-2">
+      <div class="field-group">
+        <label>CIN <span class="req">*</span></label>
+        <input type="text" id="cin" placeholder="Ex : AB123456">
+        <div class="field-error" id="err-cin">Champ requis.</div>
+      </div>
+      <div class="field-group">
+        <label>Nationalité</label>
+        <input type="text" id="nationalite" placeholder="Marocaine" value="Marocaine">
+      </div>
+    </div>
+
+    <div class="row-2">
+      <div class="field-group">
+        <label>N° Passeport (optionnel)</label>
+        <input type="text" id="passeport" placeholder="Si applicable">
+      </div>
+      <div class="field-group">
+        <label>Téléphone <span class="req">*</span></label>
+        <input type="tel" id="telephone" placeholder="06 XX XX XX XX">
+        <div class="field-error" id="err-telephone">Champ requis.</div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>Adresse complète <span class="req">*</span></label>
+      <input type="text" id="adresse" placeholder="Rue, numéro, quartier, ville">
+      <div class="field-error" id="err-adresse">Champ requis.</div>
+    </div>
+
+    <div class="field-group">
+      <label>E-mail</label>
+      <input type="email" id="email" placeholder="votre@email.ma">
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-back" onclick="goStep(1)">← Retour</button>
+      <button class="btn btn-next" onclick="goStep(3)">Continuer →</button>
+    </div>
+  </div>
+
+  <!-- ══ STEP 3 : Bien à visiter ══ -->
+  <div class="step" id="step-3">
+    <div class="step-header">
+      <h2>Bien à visiter</h2>
+      <p>Renseignez les détails du bien que vous allez visiter.</p>
+    </div>
+
+    <div class="field-group">
+      <label>Adresse du bien <span class="req">*</span></label>
+      <input type="text" id="bien-adresse" placeholder="Ex : Résidence Taghzaout 3, Imm. K, App. 8, Harhoura">
+      <div class="field-error" id="err-bien-adresse">Champ requis.</div>
+    </div>
+
+    <div class="row-2">
+      <div class="field-group">
+        <label>Superficie (m²)</label>
+        <input type="number" id="superficie" placeholder="Ex : 110">
+      </div>
+      <div class="field-group" id="loyer-group">
+        <label>Loyer mensuel (DH) <span id="loyer-req" class="req" style="display:none">*</span></label>
+        <input type="number" id="loyer" placeholder="Ex : 5000">
+        <div class="field-error" id="err-loyer">Champ requis pour une location.</div>
+      </div>
+    </div>
+
+    <div class="row-3">
+      <div class="field-group">
+        <label>Nb. chambres</label>
+        <select id="chambres">
+          <option value="">—</option>
+          <option>Studio</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4</option>
+          <option>5+</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>Nb. salles de bain</label>
+        <select id="sdb">
+          <option value="">—</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>Étage</label>
+        <input type="text" id="etage" placeholder="Ex : 2ème">
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>Observations / équipements</label>
+      <textarea id="observations" rows="3" placeholder="Ex : Garage titré, piscine collective, vue mer..."></textarea>
+    </div>
+
+    <div class="field-group">
+      <label>Date de visite <span class="req">*</span></label>
+      <input type="date" id="date-visite">
+      <div class="field-error" id="err-date-visite">Champ requis.</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-back" onclick="goStep(2)">← Retour</button>
+      <button class="btn btn-next" onclick="goStep(4)">Continuer →</button>
+    </div>
+  </div>
+
+  <!-- ══ STEP 4 : Conditions + Signature ══ -->
+  <div class="step" id="step-4">
+    <div class="step-header">
+      <h2>Conditions & Confirmation</h2>
+      <p>Veuillez lire attentivement les conditions avant de confirmer.</p>
+    </div>
+
+    <div class="conditions-box" id="conditions-text">
+      <!-- filled by JS -->
+    </div>
+
+    <div id="accord-box" onclick="toggleAccord()" style="display:flex;align-items:flex-start;gap:14px;background:#FDF6E3;border:2px solid #B8860B;border-radius:8px;padding:16px;cursor:pointer;user-select:none;">
+      <div id="accord-check" style="width:24px;height:24px;min-width:24px;border:2px solid #B8860B;border-radius:4px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;margin-top:1px;">
+      </div>
+      <div style="font-size:0.88rem;color:#1A1A1A;line-height:1.6;">J'ai lu et j'accepte les conditions du présent contrat de médiation immobilière. Je reconnais que les informations fournies sont exactes et je m'engage à respecter mes obligations envers IMAME EXPERT S.A.R.L.</div>
+    </div>
+    <input type="checkbox" id="accord" style="display:none">
+    <div class="field-error" id="err-accord" style="margin-top:8px">Vous devez accepter les conditions pour continuer.</div>
+
+    <div class="btn-row">
+      <button class="btn btn-back" onclick="goStep(3)">← Retour</button>
+      <button class="btn btn-generate" onclick="generateContract()">Générer le contrat ✦</button>
+    </div>
+  </div>
+
+  <!-- ══ STEP CONTRACT ══ -->
+  <div class="step" id="step-contract">
+    <div class="step-header">
+      <h2>✅ Contrat généré</h2>
+      <p>Le contrat est prêt. Imprimez-le pour signature lors de la visite.</p>
+    </div>
+
+    <div class="contract-actions">
+      <button class="btn-print" onclick="window.print()">🖨️ Imprimer / Enregistrer PDF</button>
+      <button class="btn-new" onclick="resetForm()">+ Nouveau contrat</button>
+    </div>
+
+    <div id="contract-doc">
+      <!-- generated -->
+    </div>
+  </div>
+
+</main>
+
+<script>
+let contractType = '';
+let currentStep = 1;
+const totalSteps = 4;
+
+const stepLabels = ['Type de mission','Vos informations','Bien à visiter','Conditions'];
+
+function selectType(t) {
+  contractType = t;
+  document.querySelectorAll('.type-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('card-' + t).classList.add('selected');
+  // show/hide loyer
+  const lreq = document.getElementById('loyer-req');
+  if (t === 'location') { lreq.style.display = 'inline'; } else { lreq.style.display = 'none'; }
+  // update conditions
+  updateConditions();
+}
+
+function updateConditions() {
+  const box = document.getElementById('conditions-text');
+  if (contractType === 'achat') {
+    box.innerHTML = `
+      <h4>Contrat de Médiation Immobilière – Achat</h4>
+      <p><strong>Art. 1 – Objet :</strong> L'Agence s'engage à rechercher un bien immobilier à acheter selon les caractéristiques définies.</p>
+      <p><strong>Art. 2 – Commission :</strong> Le Client s'engage à verser une commission de <strong>2,5% HT</strong> du prix total d'achat, due dès la signature du contrat d'achat.</p>
+      <p><strong>Art. 3 – Achat direct :</strong> Si le Client procède à l'acquisition directe du bien auprès du propriétaire présenté par l'Agence, la commission reste due.</p>
+      <p><strong>Art. 4 – Confidentialité :</strong> Le Client s'engage à garder confidentielles toutes informations reçues concernant les biens visités.</p>
+      <p><strong>Art. 5 – Retard de paiement :</strong> En cas de retard, une pénalité de 5% du montant de la commission par jour de retard sera appliquée.</p>
+      <p><strong>Art. 6 – Juridiction :</strong> Tout litige relève de la compétence exclusive des tribunaux de Rabat.</p>`;
+  } else if (contractType === 'location') {
+    box.innerHTML = `
+      <h4>Contrat de Médiation Immobilière – Location</h4>
+      <p><strong>Art. 1 – Objet :</strong> L'Agence assure une mission de médiation pour mettre en relation le Client avec le propriétaire en vue d'un contrat de bail.</p>
+      <p><strong>Art. 2 – Mission :</strong> L'Agence présentera le bien, fournira toutes informations utiles et assistera les parties lors du bail.</p>
+      <p><strong>Art. 3 – Durée :</strong> Le contrat prend effet à la signature et reste valable jusqu'à la conclusion effective du bail.</p>
+      <p><strong>Art. 4 – Commission :</strong> Le Client versera <strong>1 mois de loyer HT</strong> le jour de la signature du bail.</p>
+      <p><strong>Art. 5 – Obligations :</strong> Le Client s'engage à fournir des informations exactes, à respecter les rendez-vous et à ne pas traiter directement avec le propriétaire sans en informer l'Agence.</p>
+      <p><strong>Art. 6 – Responsabilité :</strong> L'Agence agit en qualité d'intermédiaire et ne peut être tenue responsable des litiges entre bailleur et locataire, sauf faute prouvée.</p>
+      <p><strong>Art. 7 – Résiliation :</strong> Chaque partie peut résilier par notification écrite. Si après mise en relation, la commission reste due.</p>
+      <p><strong>Art. 8 – Confidentialité :</strong> Toutes informations obtenues restent confidentielles.</p>
+      <p><strong>Art. 9 – Droit applicable :</strong> Contrat régi par le droit marocain. Juridiction : Tribunaux de Rabat.</p>`;
+  } else {
+    box.innerHTML = `<p style="color:#999;font-style:italic">Sélectionnez le type de mission à l'étape 1 pour afficher les conditions.</p>`;
+  }
+}
+
+function validate(step) {
+  let ok = true;
+  const clear = ids => ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.classList.remove('error'); }
+    const er = document.getElementById('err-' + id);
+    if (er) er.classList.remove('visible');
+  });
+  const fail = id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('error');
+    const er = document.getElementById('err-' + id);
+    if (er) er.classList.add('visible');
+    ok = false;
+  };
+
+  if (step === 1) {
+    clear(['type-bien']);
+    if (!contractType) { alert('Veuillez sélectionner le type de mission (Achat ou Location).'); return false; }
+    if (!document.getElementById('type-bien').value) fail('type-bien');
+  }
+  if (step === 2) {
+    clear(['nom','prenom','cin','telephone','adresse']);
+    if (!document.getElementById('nom').value.trim()) fail('nom');
+    if (!document.getElementById('prenom').value.trim()) fail('prenom');
+    if (!document.getElementById('cin').value.trim()) fail('cin');
+    if (!document.getElementById('telephone').value.trim()) fail('telephone');
+    if (!document.getElementById('adresse').value.trim()) fail('adresse');
+  }
+  if (step === 3) {
+    clear(['bien-adresse','date-visite','loyer']);
+    if (!document.getElementById('bien-adresse').value.trim()) fail('bien-adresse');
+    if (!document.getElementById('date-visite').value) fail('date-visite');
+    if (contractType === 'location' && !document.getElementById('loyer').value) fail('loyer');
+  }
+  if (step === 4) {
+    const accord = document.getElementById('accord');
+    const errAccord = document.getElementById('err-accord');
+    if (!accord.checked) { errAccord.classList.add('visible'); return false; }
+    else errAccord.classList.remove('visible');
+  }
+  return ok;
+}
+
+function goStep(n) {
+  if (n > currentStep && !validate(currentStep)) return;
+  document.getElementById('step-' + currentStep).classList.remove('active');
+  currentStep = n;
+  document.getElementById('step-' + currentStep).classList.add('active');
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateProgress() {
+  for (let i = 1; i <= totalSteps; i++) {
+    const pill = document.getElementById('pill-' + i);
+    if (!pill) continue;
+    pill.classList.remove('active', 'done');
+    if (i < currentStep) pill.classList.add('done');
+    else if (i === currentStep) pill.classList.add('active');
+  }
+  const lbl = document.getElementById('step-label');
+  if (lbl && currentStep <= totalSteps) lbl.textContent = stepLabels[currentStep - 1];
+}
+
+function fmtDate(d) {
+  if (!d) return '____/____/______';
+  const [y, m, day] = d.split('-');
+  return `${day}/${m}/${y}`;
+}
+
+function generateContract() {
+  if (!validate(4)) return;
+
+  const data = {
+    type: contractType,
+    typeBien: document.getElementById('type-bien').value,
+    nom: document.getElementById('nom').value.trim().toUpperCase(),
+    prenom: document.getElementById('prenom').value.trim(),
+    cin: document.getElementById('cin').value.trim().toUpperCase(),
+    nationalite: document.getElementById('nationalite').value.trim() || 'Marocaine',
+    passeport: document.getElementById('passeport').value.trim(),
+    tel: document.getElementById('telephone').value.trim(),
+    adresse: document.getElementById('adresse').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    bienAdresse: document.getElementById('bien-adresse').value.trim(),
+    superficie: document.getElementById('superficie').value,
+    loyer: document.getElementById('loyer').value,
+    chambres: document.getElementById('chambres').value,
+    sdb: document.getElementById('sdb').value,
+    etage: document.getElementById('etage').value.trim(),
+    obs: document.getElementById('observations').value.trim(),
+    dateVisite: document.getElementById('date-visite').value,
+  };
+
+  const today = new Date();
+  const todayFmt = `${String(today.getDate()).padStart(2,'0')}/${String(today.getMonth()+1).padStart(2,'0')}/${today.getFullYear()}`;
+
+  let bienDesc = [data.typeBien];
+  if (data.superficie) bienDesc.push(`Superficie : ${data.superficie} m²`);
+  if (data.chambres) bienDesc.push(`${data.chambres} chambre(s)`);
+  if (data.sdb) bienDesc.push(`${data.sdb} salle(s) de bain`);
+  if (data.etage) bienDesc.push(`${data.etage} étage`);
+  if (data.obs) bienDesc.push(data.obs);
+
+  const commission = data.type === 'achat'
+    ? `2,5 % HT du prix total d'achat, due dès la signature du contrat d'achat.`
+    : `1 (un) mois de loyer HT${data.loyer ? ' (soit ' + Number(data.loyer).toLocaleString('fr-MA') + ' DH HT)' : ''}, payable le jour de la signature du bail.`;
+
+  const titleType = data.type === 'achat' ? 'POUR L\'ACHAT' : 'POUR LOCATION';
+
+  const arts = data.type === 'achat' ? `
+    <div class="article">
+      <h4>Article 1 – Objet du contrat</h4>
+      <p>La seconde partie s'engage à rechercher pour le compte de la première partie un bien immobilier à acheter selon les caractéristiques suivantes :</p>
+      <ul>${bienDesc.map(b => `<li>${b}</li>`).join('')}</ul>
+    </div>
+    <div class="article">
+      <h4>Article 2 – Commission</h4>
+      <p>La première partie s'engage à verser à la seconde partie une commission fixée à <strong>${commission}</strong></p>
+    </div>
+    <div class="article">
+      <h4>Article 3 – Achat direct</h4>
+      <p>Si la première partie procède à l'acquisition directe du bien auprès du propriétaire initialement présenté par la seconde partie, elle demeure tenue de payer la même commission.</p>
+    </div>
+    <div class="article">
+      <h4>Article 4 – Confidentialité</h4>
+      <p>La première partie s'engage à conserver confidentielles toutes les informations reçues concernant les biens visités ou identifiés par la seconde partie. Toute violation de cette obligation entraînera sa responsabilité.</p>
+    </div>
+    <div class="article">
+      <h4>Article 5 – Retard de paiement</h4>
+      <p>En cas de retard dans le paiement de la commission après la conclusion du contrat d'achat, la première partie sera redevable d'une pénalité journalière équivalente à 5 % du montant de la commission par jour de retard.</p>
+    </div>
+    <div class="article">
+      <h4>Article 6 – Compétence juridictionnelle</h4>
+      <p>Tout litige relatif à l'exécution ou à l'interprétation du présent contrat relève de la compétence exclusive des tribunaux de Rabat.</p>
+    </div>
+    <p style="font-size:0.78rem;color:#888;margin-top:8px">Le présent contrat est régi par les dispositions de l'article 723 du Code de commerce ainsi que les articles 405 et suivants du Code des obligations et des contrats.</p>
+  ` : `
+    <div class="article">
+      <h4>Article 1 – Objet du contrat</h4>
+      <p>Le présent contrat a pour objet de confier à l'Agence une mission de médiation immobilière visant à mettre en relation le Client, en qualité de locataire potentiel, avec le propriétaire d'un bien immobilier en vue de la conclusion d'un contrat de location.</p>
+      <p><strong>Bien concerné :</strong> ${data.bienAdresse}</p>
+      <p><strong>Description :</strong> ${bienDesc.join(' – ')}</p>
+    </div>
+    <div class="article">
+      <h4>Article 2 – Nature de la mission</h4>
+      <p>L'Agence s'engage à : présenter au Client les caractéristiques du bien et lui permettre d'en visiter les lieux ; fournir toutes informations utiles ; assister les parties dans la préparation et la signature du contrat de bail.</p>
+    </div>
+    <div class="article">
+      <h4>Article 3 – Durée de la mission</h4>
+      <p>Le présent contrat prend effet à compter de sa date de signature et demeure valable jusqu'à la conclusion effective du contrat de location.</p>
+    </div>
+    <div class="article">
+      <h4>Article 4 – Rémunération de l'Agence</h4>
+      <p>En contrepartie de sa mission, l'Agence percevra une commission équivalente à <strong>${commission}</strong> Cette rémunération est due dès la conclusion du contrat de location, même sans la présence de l'Agence.</p>
+    </div>
+    <div class="article">
+      <h4>Article 5 – Obligations du Client</h4>
+      <ul>
+        <li>Fournir à l'Agence des informations exactes ;</li>
+        <li>Respecter les rendez-vous de visite ;</li>
+        <li>Ne pas traiter directement avec le propriétaire présenté par l'Agence sans en informer cette dernière.</li>
+      </ul>
+    </div>
+    <div class="article">
+      <h4>Article 6 – Responsabilité</h4>
+      <p>L'Agence agit en qualité d'intermédiaire et ne peut être tenue responsable du refus du propriétaire ou des litiges ultérieurs entre bailleur et locataire, sauf faute prouvée.</p>
+    </div>
+    <div class="article">
+      <h4>Article 7 – Résiliation</h4>
+      <p>Chacune des Parties peut résilier le présent contrat par notification écrite. Si la résiliation intervient après mise en relation effective, la rémunération prévue reste due.</p>
+    </div>
+    <div class="article">
+      <h4>Article 8 – Confidentialité</h4>
+      <p>Les Parties s'engagent à garder confidentielles toutes les informations obtenues dans le cadre du présent contrat.</p>
+    </div>
+    <div class="article">
+      <h4>Article 9 – Droit applicable et juridiction compétente</h4>
+      <p>Le présent contrat est régi par le droit marocain (Dahir des Obligations et Contrats). Tout litige sera soumis aux tribunaux de Rabat.</p>
+    </div>
+  `;
+
+  const visitRow = `
+    <tr>
+      <td>Local 1</td>
+      <td>${data.bienAdresse}</td>
+      <td>${bienDesc.slice(1).join(', ')}</td>
+      <td>_____________________</td>
+    </tr>
+    <tr><td>Local 2</td><td></td><td></td><td></td></tr>
+    <tr><td>Local 3</td><td></td><td></td><td></td></tr>
+  `;
+
+  document.getElementById('contract-doc').innerHTML = `
+    <div class="contract-logo-header">
+      <div class="co-name">IMAME EXPERT</div>
+      <div class="co-info">
+        Imm. 30, Appartement 8, Rue Moulay Ahmed Loukili, Quartier Hassan, Rabat<br>
+        Représentée par : Mme Aya CHTOUKI
+      </div>
+    </div>
+
+    <div class="contract-title">Contrat de Médiation Immobilière<br>${titleType}</div>
+    <div class="contract-subtitle">Fait à Rabat, le ${todayFmt}</div>
+
+    <div class="parties-block">
+      <strong>La première partie (Le Client)</strong>
+      M./Mme : <strong>${data.prenom} ${data.nom}</strong><br>
+      CIN n° : ${data.cin}${data.passeport ? '  |  Passeport : ' + data.passeport : ''}${data.nationalite ? '  |  Nationalité : ' + data.nationalite : ''}<br>
+      Adresse : ${data.adresse}<br>
+      Téléphone : ${data.tel}${data.email ? '  |  E-mail : ' + data.email : ''}
+    </div>
+
+    <div class="parties-block">
+      <strong>La seconde partie (L'Agence)</strong>
+      IMAME EXPERT S.A.R.L., représentée légalement par Mme Aya CHTOUKI<br>
+      Siège social : 8, Appartement 30, Rue Moulay Ahmed Loukili, Quartier Hassan, Rabat
+    </div>
+
+    ${arts}
+
+    <div class="section-title" style="font-family:'Playfair Display',serif;font-size:0.95rem;color:var(--gold);border-bottom:1px solid var(--border);padding-bottom:8px;margin:28px 0 14px;">
+      Bilan des Visites
+    </div>
+    <table class="visits-table">
+      <thead>
+        <tr>
+          <th>Réf.</th>
+          <th>Adresse</th>
+          <th>Description</th>
+          <th>Signature Client</th>
+        </tr>
+      </thead>
+      <tbody>${visitRow}</tbody>
+    </table>
+
+    <div class="signatures-block">
+      <div class="sig-box">
+        <div class="sig-label">La première partie</div>
+        <div class="sig-name">${data.prenom} ${data.nom}</div>
+        <div class="sig-note">Lu et approuvé</div>
+        <div class="sig-line"></div>
+        <div style="font-size:0.75rem;color:#aaa;margin-top:6px">Signature</div>
+      </div>
+      <div class="sig-box">
+        <div class="sig-label">La seconde partie</div>
+        <div class="sig-name">IMAME EXPERT S.A.R.L.</div>
+        <div class="sig-note">Mme Aya CHTOUKI</div>
+        <div class="sig-line"></div>
+        <div style="font-size:0.75rem;color:#aaa;margin-top:6px">Signature & Cachet</div>
+      </div>
+    </div>
+
+    <p style="text-align:center;font-size:0.72rem;color:#bbb;margin-top:32px;border-top:1px solid var(--border);padding-top:14px">
+      Document généré le ${todayFmt} via le portail IMAMEXPERT · Date de visite prévue : ${fmtDate(data.dateVisite)}
+    </p>
+  `;
+
+  // switch to contract view
+  document.getElementById('step-4').classList.remove('active');
+  document.getElementById('step-contract').classList.add('active');
+  document.getElementById('progress-bar').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetForm() {
+  contractType = '';
+  currentStep = 1;
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step-contract').classList.remove('active');
+  document.getElementById('step-1').classList.add('active');
+  document.getElementById('progress-bar').style.display = '';
+  document.querySelectorAll('input,select,textarea').forEach(el => el.value = '');
+  document.getElementById('nationalite').value = 'Marocaine';
+  document.getElementById('accord').checked = false; accordChecked = false; document.getElementById('accord-check').innerHTML=''; document.getElementById('accord-check').style.background='#fff'; document.getElementById('accord-box').style.background='#FDF6E3';
+  document.querySelectorAll('.type-card').forEach(c => c.classList.remove('selected'));
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// init
+updateConditions();
+// set today's date as default
+document.getElementById('date-visite').value = new Date().toISOString().split('T')[0];
+
+// Custom checkbox toggle
+let accordChecked = false;
+function toggleAccord() {
+  accordChecked = !accordChecked;
+  const box = document.getElementById('accord-check');
+  const cb = document.getElementById('accord');
+  if (accordChecked) {
+    box.innerHTML = '✓';
+    box.style.background = '#B8860B';
+    box.style.color = '#fff';
+    box.style.fontWeight = '700';
+    document.getElementById('accord-box').style.background = '#FDF0C8';
+  } else {
+    box.innerHTML = '';
+    box.style.background = '#fff';
+    document.getElementById('accord-box').style.background = '#FDF6E3';
+  }
+  cb.checked = accordChecked;
+  if (accordChecked) {
+    document.getElementById('err-accord').classList.remove('visible');
+  }
+}
+</script>
+</body>
+</html>
